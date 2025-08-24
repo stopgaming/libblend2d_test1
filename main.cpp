@@ -5,13 +5,13 @@
 #include <SDL.h>
 
 int main(int argc, char *argv[]) {
-  // Инициализация SDL
+  // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ SDL
   SDL_Init(SDL_INIT_VIDEO);
   SDL_Window* window = SDL_CreateWindow("Blend2D + SDL2", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 800, 600, 0);
   SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
   SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, 800, 600);
 
-  // 1. Создаем Blend2D изображение с указанным форматом пикселей
+  // 1. РЎРѕР·РґР°РµРј Blend2D РёР·РѕР±СЂР°Р¶РµРЅРёРµ СЃ СѓРєР°Р·Р°РЅРЅС‹Рј С„РѕСЂРјР°С‚РѕРј РїРёРєСЃРµР»РµР№
   BLImage img(800, 600, BL_FORMAT_PRGB32);
 
   bool running = true;
@@ -22,11 +22,11 @@ int main(int argc, char *argv[]) {
       if (event.type == SDL_QUIT) running = false;
     }
 
-    // 2. Рендерим что-то с помощью Blend2D
+    // 2. Р РµРЅРґРµСЂРёРј С‡С‚Рѕ-С‚Рѕ СЃ РїРѕРјРѕС‰СЊСЋ Blend2D
     BLContext ctx(img);
-    ctx.clearAll(); // Очищаем кадр
+    ctx.clearAll(); // РћС‡РёС‰Р°РµРј РєР°РґСЂ
 
-    // Рисуем движущийся прямоугольник для демонстрации
+    // Р РёСЃСѓРµРј РґРІРёР¶СѓС‰РёР№СЃСЏ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРє РґР»СЏ РґРµРјРѕРЅСЃС‚СЂР°С†РёРё
     static int x = 0;
     x = (x + 1) % 600;
     ctx.setFillStyle(BLRgba32(0x20, 0x70, 0xD0));
@@ -34,14 +34,14 @@ int main(int argc, char *argv[]) {
 
     ctx.end();
 
-    // 3. Получаем пиксельный буфер из BLImage
+    // 3. РџРѕР»СѓС‡Р°РµРј РїРёРєСЃРµР»СЊРЅС‹Р№ Р±СѓС„РµСЂ РёР· BLImage
     BLImageData data;
-    img.getData(&data); // Теперь data.pixelData указывает на наши пиксели
+    img.getData(&data); // РўРµРїРµСЂСЊ data.pixelData СѓРєР°Р·С‹РІР°РµС‚ РЅР° РЅР°С€Рё РїРёРєСЃРµР»Рё
 
-    // 4. Обновляем SDL текстуру этими пикселями
+    // 4. РћР±РЅРѕРІР»СЏРµРј SDL С‚РµРєСЃС‚СѓСЂСѓ СЌС‚РёРјРё РїРёРєСЃРµР»СЏРјРё
     SDL_UpdateTexture(texture, NULL, data.pixelData, data.stride);
 
-    // 5. Копируем текстуру на рендерер и показываем
+    // 5. РљРѕРїРёСЂСѓРµРј С‚РµРєСЃС‚СѓСЂСѓ РЅР° СЂРµРЅРґРµСЂРµСЂ Рё РїРѕРєР°Р·С‹РІР°РµРј
     SDL_RenderClear(renderer);
     SDL_RenderCopy(renderer, texture, NULL, NULL);
     SDL_RenderPresent(renderer);
@@ -49,10 +49,11 @@ int main(int argc, char *argv[]) {
     SDL_Delay(10);
   }
 
-  // Очистка
+  // РћС‡РёСЃС‚РєР°
   SDL_DestroyTexture(texture);
   SDL_DestroyRenderer(renderer);
   SDL_DestroyWindow(window);
   SDL_Quit();
   return 0;
 }
+
